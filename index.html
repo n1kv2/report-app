@@ -6,7 +6,7 @@
   <meta name="description" content="SEGNI. Piccoli promemoria da portare con te. Sticker, set regalo, quaderni e carte per le tue intenzioni quotidiane.">
   <title>SEGNI. — Piccoli promemoria, grandi intenzioni</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c3d32'/%3E%3Ctext x='32' y='49' text-anchor='middle' fill='%23e4fa47' font-family='Arial' font-size='51' font-weight='900'%3Es.%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles.css?v=abab5e72">
+  <link rel="stylesheet" href="styles.css?v=e7b16a48a7ac">
   <!-- Keep editorial layout synchronized with the HTML even if a browser has an older stylesheet cached. -->
   <style id="hero-critical">
 /* SEGNI. — opening campaign. The rest of the storefront remains unchanged. */
@@ -125,6 +125,120 @@
   .editorial-actions .btn {padding-inline: 12px}
 }
   </style>
+  <style id="rounded-critical">
+/* Rounded component system: continuous corners where supported, rounded fallback everywhere. */
+:root {
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 32px;
+  --radius-xl: clamp(27px, 3.2vw, 46px);
+  --radius-pill: 999px;
+  --radius: var(--radius-md);
+  --chip-border: #d7dad0;
+  --chip-hover: #e9eee2;
+}
+/* Large visual surfaces, without adding heavy card chrome. */
+.editorial-stage,
+.story-image,
+.gift-section,
+.intention-strip {border-radius: var(--radius-xl); overflow: hidden;}
+.gift-section,
+.intention-strip {width: calc(100% - 2 * var(--gutter)); max-width: 1368px; margin-inline: auto;}
+.product-image {border-radius: var(--radius-lg); border: 1px solid #e6e5dc;}
+.empty-results,
+.builder-summary,
+.checkout-summary {border-radius: var(--radius-lg);}
+.builder-card {border-radius: var(--radius-md);}
+.builder-card img {border-radius: var(--radius-sm);}
+.slot,
+.cart-thumb,
+.checkout-demo,
+.ship-option,
+.pay-description,
+.confirmation ul {border-radius: var(--radius-sm);}
+#dialogContent {border-radius: var(--radius-lg);}
+.drawer-dialog #dialogContent {border-radius: var(--radius-lg) 0 0 var(--radius-lg);}
+/* All primary and secondary actions share capsule geometry. */
+.btn,
+.add-btn,
+.filter,
+.stepper,
+.text-link,
+.clear-builder,
+.back-btn,
+.remove,
+.product-badge,
+.toast,
+.skip {border-radius: var(--radius-pill);}
+.icon-btn,
+.bag-btn,
+.desktop-nav a,
+.mobile-nav a {border-radius: var(--radius-pill);}
+.icon-btn:active,.bag-btn:active {background: var(--chip-hover);}
+.filter {border-color: var(--chip-border); background: #fdfcf8;}
+.filter.active {border-color: var(--deep); background: var(--deep); color: #fff;}
+.text-link {display: inline-flex; align-items: center; justify-content: center; min-height: 46px; border: 1px solid var(--chip-border); padding: 11px 18px; text-decoration: none; line-height: 1.25;}
+.text-link:hover {color: var(--deep); background: var(--chip-hover); border-color: #b6c4b8;}
+.editorial-actions {gap: 10px;}
+.editorial-actions .text-link {text-decoration: none;}
+.story-copy .text-link {display: inline-flex;}
+.clear-builder {padding: 9px 16px; border: 1px solid #bdc9b6; text-decoration: none;}
+.stepper {overflow: hidden;}
+.stepper button {border-radius: var(--radius-pill);}
+.search-field {border-radius: var(--radius-pill); padding-inline: 14px;}
+.sort-field select {border-radius: var(--radius-pill);}
+.checkout-form input:not([type=radio]),
+.checkout-form select {border-radius: var(--radius-pill); padding-inline: 15px;}
+.back-btn {padding: 8px 13px; border: 1px solid var(--chip-border); text-decoration: none;}
+.remove {padding-inline: 9px;}
+.faq-list {border: none; display: grid; align-content: start; gap: 9px;}
+.faq-list details {border: 1px solid var(--line); background: #fdfcf8; border-radius: var(--radius-md);}
+.faq-list summary {padding: 18px 48px 18px 19px; border-radius: inherit;}
+.faq-list summary::after {right: 19px; top: 50%; transform: translateY(-50%);}
+.faq-list details p {padding: 0 19px 19px;}
+/* CSS corner-shape adds continuous squircle corners on browsers that implement it.
+   Standard rounded corners above remain the fallback on all other browsers. */
+@supports (corner-shape: squircle) {
+  .editorial-stage, .story-image, .gift-section, .intention-strip,
+  .product-image, .empty-results, .builder-card, .builder-card img,
+  .builder-summary, .slot, #dialogContent, .cart-thumb, .checkout-demo,
+  .ship-option, .checkout-summary, .pay-description, .confirmation ul,
+  .faq-list details {corner-shape: squircle;}
+}
+@media (hover: hover) {
+  .icon-btn:hover,.bag-btn:hover,.stepper button:not(:disabled):hover,
+  .clear-builder:hover,.back-btn:hover,.remove:hover {background: var(--chip-hover);}
+  .filter.active:hover {background: #2b5748; border-color: #2b5748;}
+}
+@media (max-width: 760px) {
+  :root {--radius-sm: 12px; --radius-md: 19px; --radius-lg: 25px; --radius-xl: 30px;}
+  .product-image {border-radius: var(--radius-md);}
+  .filters {gap: 5px; padding: 2px 0;}
+  .filter {min-height: 40px;}
+  .search-field {padding-inline: 10px;}
+  .editorial-actions {gap: 9px; width: 100%;}
+  .editorial-actions .text-link {font-size: .87rem; padding-inline: 13px;}
+  .gift-copy {padding: 31px 25px 35px;}
+  .gift-copy h2 {font-size: clamp(2.5rem, 11vw, 3.2rem);}
+  .intention-strip .shell {padding-inline: 20px;}
+  .mobile-nav:not([hidden]) {gap: 5px;}
+  .mobile-nav a {padding: 12px 14px; border: none; background: #eeeee7;}
+  .drawer-dialog #dialogContent {border-radius: 24px 24px 0 0;}
+  .faq-list details {border-radius: var(--radius-md);}
+}
+@media (max-width: 350px) {
+  .editorial-actions {gap: 7px;}
+  .editorial-actions .btn,.editorial-actions .text-link {font-size: .82rem; padding-inline: 10px;}
+  .filters {gap: 4px;}
+  .filter {padding-inline: 6px; font-size: .78rem;}
+  .search-field {padding-inline: 7px;}
+  .gift-copy {padding-inline: 20px;}
+  .gift-copy h2 {font-size: 2.45rem;}
+  .intention-strip .shell {padding-inline: 16px;}
+  .builder-card {border-radius: 15px;}
+}
+
+  </style>
   <script defer src="app.js"></script>
 </head>
 <body id="home">
@@ -176,7 +290,7 @@
           <button type="button" data-category="Set" class="filter" aria-pressed="false">Set regalo</button>
           <button type="button" data-category="Cartoleria" class="filter" aria-pressed="false">Cartoleria</button>
         </div>
-        <div class="search-sort"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Cerca un prodotto" aria-label="Cerca un prodotto"></label>
+        <div class="search-sort"><label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="searchInput" type="search" placeholder="Cerca" aria-label="Cerca un prodotto"></label>
           <label class="sort-field"><span class="sr-only">Ordina prodotti</span><select id="sortSelect"><option value="curated">In evidenza</option><option value="priceAsc">Prezzo crescente</option><option value="priceDesc">Prezzo decrescente</option><option value="name">Nome A–Z</option></select></label>
         </div>
       </div>
